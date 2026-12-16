@@ -4,7 +4,6 @@
 #include <string>
 using namespace std;
 
-// Book structure
 struct Book {
     int id;
     string title;
@@ -12,20 +11,18 @@ struct Book {
     bool available;
 };
 
-// Store books
 vector<Book> books;
 
-// Add a new book
+// Add Book
 void addBook() {
     Book b;
 
     cout << "\nEnter Book ID: ";
     cin >> b.id;
 
-    // Prevent duplicate IDs
     for (const Book& book : books) {
         if (book.id == b.id) {
-            cout << "Book ID already exists!\n";
+            cout << "\nBook ID already exists!\n";
             return;
         }
     }
@@ -39,13 +36,12 @@ void addBook() {
     getline(cin, b.author);
 
     b.available = true;
-
     books.push_back(b);
 
     cout << "\nBook added successfully!\n";
 }
 
-// Display all books
+// Display Books
 void displayBooks() {
     if (books.empty()) {
         cout << "\nNo books available.\n";
@@ -64,7 +60,51 @@ void displayBooks() {
     }
 }
 
-// Main function
+// Issue Book
+void issueBook() {
+    int id;
+
+    cout << "\nEnter Book ID to issue: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (b.available) {
+                b.available = false;
+                cout << "\nBook issued successfully!\n";
+            } else {
+                cout << "\nBook is already issued!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+// Return Book
+void returnBook() {
+    int id;
+
+    cout << "\nEnter Book ID to return: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (!b.available) {
+                b.available = true;
+                cout << "\nBook returned successfully!\n";
+            } else {
+                cout << "\nBook is already available!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+// Main Function
 int main() {
     int choice;
 
@@ -72,6 +112,8 @@ int main() {
         cout << "\n====== LIBRARY MANAGER ======\n";
         cout << "1. Add Book\n";
         cout << "2. Display All Books\n";
+        cout << "3. Issue Book\n";
+        cout << "4. Return Book\n";
         cout << "0. Exit\n";
 
         cout << "\nEnter your choice: ";
@@ -84,6 +126,14 @@ int main() {
 
             case 2:
                 displayBooks();
+                break;
+
+            case 3:
+                issueBook();
+                break;
+
+            case 4:
+                returnBook();
                 break;
 
             case 0:
