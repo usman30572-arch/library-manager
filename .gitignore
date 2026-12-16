@@ -1,0 +1,17 @@
+
+# Compiled C++ files
+*.exe
+*.out
+*.o
+*.obj
+
+# Debug files
+*.pdb
+*.ilk
+
+# Temporary files
+*.tmp
+*.log
+
+# VS Code settings
+.vscode/
